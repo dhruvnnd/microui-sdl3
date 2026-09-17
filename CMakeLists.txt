@@ -46,6 +46,12 @@ if(NOT SDL3_FOUND)
     FetchContent_MakeAvailable(SDL3)
 endif()
 
+# microui-sdl3 
+add_library(microui-sdl3 STATIC
+    vendor/microui/microui.c
+)
+target_include_directories(microui-sdl3 PUBLIC vendor/microui)
+
 if(MICROUI_SDL3_BUILD_EXAMPLES)
     add_subdirectory(examples)
 endif()
